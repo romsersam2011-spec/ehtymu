@@ -37,15 +37,15 @@ public final class Background {
             return;
         }
         if (style == 5) { // пульсирующее солнце с лучами и планетой
-            int cx = w * 3 / 4, cy = h / 3, r = 26 + (int) (3 * Math.sin(t * .002));
+            int cx = w * 3 / 4, cy = h / 3, sun = 26 + (int) (3 * Math.sin(t * .002));
             for (int i = 0; i < 16; i++) {
-                double a = Math.PI / 8 * i + t * .0002, len = r * (1.8 + .4 * Math.sin(t * .003 + i));
-                for (int d = r; d < len; d += 2)
+                double a = Math.PI / 8 * i + t * .0002, len = sun * (1.8 + .4 * Math.sin(t * .003 + i));
+                for (int d = sun; d < len; d += 2)
                     c.fill(cx + (int) (Math.cos(a) * d), cy + (int) (Math.sin(a) * d),
                             cx + (int) (Math.cos(a) * d) + 2, cy + (int) (Math.sin(a) * d) + 2, 0x60FFB347);
             }
             for (int k = 3; k >= 0; k--) {
-                int size = r + k * 6;
+                int size = sun + k * 6;
                 for (int dy = -size; dy <= size; dy++) {
                     int half = (int) Math.sqrt(size * size - dy * dy);
                     c.fill(cx - half, cy + dy, cx + half, cy + dy + 1, k == 0 ? 0xFFFFD166 : 0x22FF8C42);
